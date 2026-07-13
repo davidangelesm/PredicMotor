@@ -1,0 +1,202 @@
+/* Design tokens ported 1:1 from the MotoCheck.dc.html Claude Design prototype
+   (buildRootStyle light/dark maps), plus derived "soft" status backgrounds
+   that replace the prototype's per-render hexA(color, alpha) calls. */
+
+:root,
+:root[data-theme="light"] {
+  --backdrop: #c7ccc3;
+  --surface: #f6fbf3;
+  --sc-low: #f0f5ed;
+  --sc: #eaf0e7;
+  --sc-high: #e3ebe0;
+  --sc-highest: #dde5da;
+  --sc-header: rgba(240, 245, 237, 0.9);
+  --sc-nav: #eef4eb;
+
+  --on-surface: #171d17;
+  --on-surface2: #3a413a;
+  --on-surface-var: #43493f;
+
+  --outline: #737a6f;
+  --outline-var: #c2c9bc;
+  --track: rgba(0, 0, 0, 0.1);
+  --ring-center: #f6fbf3;
+
+  --primary: #1b6b3a;
+  --on-primary: #ffffff;
+  --primary-container: #a6f2bf;
+  --on-primary-container: #00210f;
+  --primary-ink: #1b6b3a;
+
+  --secondary-container: #d4e8d3;
+  --on-secondary-container: #0f1f12;
+  --sc-tertiary: #dcece0;
+  --pc-tile: rgba(255, 255, 255, 0.5);
+  --pc-tile2: #c8ecd0;
+
+  --danger: #ba1a1a;
+  --danger-solid: #ba1a1a;
+  --ok: #1b6b3a;
+  --warn: #8a5a00;
+
+  --ok-bg: rgba(27, 107, 58, 0.13);
+  --warn-bg: rgba(138, 90, 0, 0.13);
+  --danger-bg: rgba(186, 26, 26, 0.13);
+  --primary-bg: rgba(27, 107, 58, 0.13);
+
+  --scrim: rgba(0, 0, 0, 0.4);
+  --inverse-surface: #2c322b;
+  --inverse-on: #edf2e8;
+  --inverse-primary: #8bd6a0;
+}
+
+:root[data-theme="dark"] {
+  --backdrop: #050705;
+  --surface: #10140f;
+  --sc-low: #181d17;
+  --sc: #1c211b;
+  --sc-high: #262b25;
+  --sc-highest: #31362f;
+  --sc-header: rgba(24, 29, 23, 0.92);
+  --sc-nav: #1c211b;
+
+  --on-surface: #e0e4db;
+  --on-surface2: #c2c9bc;
+  --on-surface-var: #c2c9bc;
+
+  --outline: #8c948a;
+  --outline-var: #42493f;
+  --track: rgba(255, 255, 255, 0.1);
+  --ring-center: #181d17;
+
+  --primary: #8bd6a0;
+  --on-primary: #00391c;
+  --primary-container: #00522c;
+  --on-primary-container: #a6f2bf;
+  --primary-ink: #8bd6a0;
+
+  --secondary-container: #39493c;
+  --on-secondary-container: #d4e8d3;
+  --sc-tertiary: #222c24;
+  --pc-tile: rgba(0, 0, 0, 0.22);
+  --pc-tile2: #00522c;
+
+  --danger: #ffb4ab;
+  --danger-solid: #c0362c;
+  --ok: #7fd39a;
+  --warn: #ffb95c;
+
+  --ok-bg: rgba(127, 211, 154, 0.2);
+  --warn-bg: rgba(255, 185, 92, 0.2);
+  --danger-bg: rgba(255, 180, 171, 0.2);
+  --primary-bg: rgba(139, 214, 160, 0.2);
+
+  --scrim: rgba(0, 0, 0, 0.6);
+  --inverse-surface: #e0e4db;
+  --inverse-on: #2c322b;
+  --inverse-primary: #1b6b3a;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+body {
+  background: var(--backdrop);
+  font-family: "Roboto", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.35s ease;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  opacity: 0.85;
+}
+input,
+button {
+  font-family: inherit;
+}
+input:focus {
+  outline: none;
+}
+button {
+  -webkit-appearance: none;
+}
+.mono {
+  font-family: "Roboto Mono", monospace;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes mcFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mcSheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes mcScrim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mcSlideX {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes mcToast {
+  0% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  88% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
